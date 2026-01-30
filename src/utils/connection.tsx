@@ -4,9 +4,9 @@ import {
   clusterApiUrl,
   Connection,
   PublicKey,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import tuple from 'immutable-tuple';
-import * as anchor from '@project-serum/anchor';
+import * as trezoaanchor from '@trezoa-serum/trezoaanchor';
 import { useLocalStorageState, useRefEqual } from './utils';
 import { refreshCache, setCache, useAsyncData } from './fetch-loop';
 
@@ -16,10 +16,10 @@ const ConnectionContext = React.createContext<{
   connection: Connection;
 } | null>(null);
 
-export const MAINNET_URL = 'https://solana-api.projectserum.com';
+export const MAINNET_URL = 'https://trezoa-api.trezoaserum.com';
 // No backup url for now. Leave the variable to not break wallets that
 // have saved the url in their local storage, previously.
-export const MAINNET_BACKUP_URL = 'https://solana-api.projectserum.com/';
+export const MAINNET_BACKUP_URL = 'https://trezoa-api.trezoaserum.com/';
 export function ConnectionProvider({ children }) {
   const [endpoint, setEndpoint] = useLocalStorageState(
     'connectionEndpoint',
@@ -131,5 +131,5 @@ export async function getMultipleSolanaAccounts(
 ): Promise<
   Array<null | { publicKey: PublicKey; account: AccountInfo<Buffer> }>
 > {
-	return anchor.utils.rpc.getMultipleAccounts(connection, publicKeys);
+	return trezoaanchor.utils.rpc.getMultipleAccounts(connection, publicKeys);
 }

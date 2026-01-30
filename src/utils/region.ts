@@ -1,6 +1,6 @@
 import { useAsync } from 'react-async-hook';
 
-const ENDPOINT = 'https://calm-hat-66c2.project-serum.workers.dev';
+const ENDPOINT = 'https://calm-hat-66c2.trezoa-serum.workers.dev';
 
 export function useRegion() {
   return useAsync(async () => {

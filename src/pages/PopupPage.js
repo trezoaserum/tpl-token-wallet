@@ -6,7 +6,7 @@ import React, {
   useState,
 } from 'react';
 import { useWallet, useWalletSelector } from '../utils/wallet';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import {
   Divider,
   FormControlLabel,
@@ -422,7 +422,7 @@ function ApproveConnectionForm({ origin, onApprove }) {
     <Card>
       <CardContent>
         <Typography variant="h6" component="h1" gutterBottom>
-          Allow this site to access your Solana account?
+          Allow this site to access your Trezoa account?
         </Typography>
         <div className={classes.connection}>
           <Typography>{origin}</Typography>

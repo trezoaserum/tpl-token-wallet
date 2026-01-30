@@ -8,14 +8,14 @@ import {
 import { useListener } from '../utils';
 import { clusterForEndpoint } from '../clusters';
 import { useCallback } from 'react';
-import { PublicKey } from '@solana/web3.js';
-import { TokenListProvider } from '@solana/spl-token-registry';
+import { PublicKey } from '@trezoa/web3.js';
+import { TokenListProvider } from '@trezoa/tpl-token-registry';
 
 // This list is used for deciding what to display in the popular tokens list
 // in the `AddTokenDialog`.
 //
 // Icons, names, and symbols are fetched not from here, but from the
-// @solana/spl-token-registry. To add an icon or token name to the wallet,
+// @trezoa/tpl-token-registry. To add an icon or token name to the wallet,
 // add the mints to that package. To add a token to the `AddTokenDialog`,
 // add the `mintAddress` here. The rest of the fields are not used.
 const POPULAR_TOKENS = {
@@ -81,7 +81,7 @@ const POPULAR_TOKENS = {
       mintAddress: 'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
       tokenName: 'USDT',
       icon:
-        'https://cdn.jsdelivr.net/gh/solana-labs/explorer/public/tokens/usdt.svg',
+        'https://cdn.jsdelivr.net/gh/trezoa-team/explorer/public/tokens/usdt.svg',
     },
     {
       tokenSymbol: 'WUSDT',
@@ -248,21 +248,21 @@ const POPULAR_TOKENS = {
       mintAddress: '3K6rftdAaQYMPunrtNRHgnK2UAtjm2JwyT2oCiTDouYE',
       tokenName: 'COPE',
       icon:
-        'https://cdn.jsdelivr.net/gh/solana-labs/token-list/assets/mainnet/3K6rftdAaQYMPunrtNRHgnK2UAtjm2JwyT2oCiTDouYE/logo.jpg',
+        'https://cdn.jsdelivr.net/gh/trezoa-team/token-list/assets/mainnet/3K6rftdAaQYMPunrtNRHgnK2UAtjm2JwyT2oCiTDouYE/logo.jpg',
     },
     {
       tokenSymbol: 'BRZ',
       mintAddress: 'FtgGSFADXBtroxq8VCausXRr2of47QBf5AS1NtZCu4GD',
       tokenName: 'Brazilian Digital Token',
       icon:
-        'https://cdn.jsdelivr.net/gh/solana-labs/explorer/public/tokens/brz.png',
+        'https://cdn.jsdelivr.net/gh/trezoa-team/explorer/public/tokens/brz.png',
     },
     {
       tokenSymbol: 'STEP',
       mintAddress: 'StepAscQoEioFxxWGnh2sLBDFp9d8rvKz2Yp39iDpyT',
       tokenName: 'Step',
       icon:
-        'https://cdn.jsdelivr.net/gh/solana-labs/token-list/assets/mainnet/StepAscQoEioFxxWGnh2sLBDFp9d8rvKz2Yp39iDpyT/logo.png',
+        'https://cdn.jsdelivr.net/gh/trezoa-team/token-list/assets/mainnet/StepAscQoEioFxxWGnh2sLBDFp9d8rvKz2Yp39iDpyT/logo.png',
     },
     {
       tokenSymbol: 'SLRS',
@@ -276,14 +276,14 @@ const POPULAR_TOKENS = {
       mintAddress: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',
       tokenName: 'Samoyed Coin',
       icon:
-        'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/logo.png',
+        'https://raw.githubusercontent.com/trezoa-team/token-list/main/assets/mainnet/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/logo.png',
     },
     {
       tokenSymbol: 'stSOL',
       mintAddress: '7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj',
-      tokenName: 'Lido Staked SOL',
+      tokenName: 'Lido Staked TRZ',
       icon:
-        'https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj/logo.png',
+        'https://raw.githubusercontent.com/trezoa-team/token-list/main/assets/mainnet/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj/logo.png',
     },
   ],
 };

@@ -597,7 +597,7 @@ function BalanceListItemDetails({
       'POST',
       'swap_to',
       {
-        blockchain: 'sol',
+        blockchain: 'trz',
         coin: balanceInfo.mint?.toBase58(),
         address: publicKey.toBase58(),
       },
@@ -617,9 +617,9 @@ function BalanceListItemDetails({
 
   let { mint, tokenName, tokenSymbol, owner, amount } = balanceInfo;
 
-  // Only show the export UI for the native SOL coin.
+  // Only show the export UI for the native TRZ coin.
   const exportNeedsDisplay =
-    mint === null && tokenName === 'SOL' && tokenSymbol === 'SOL';
+    mint === null && tokenName === 'TRZ' && tokenSymbol === 'TRZ';
 
   const market = tokenSymbol
     ? serumMarkets[tokenSymbol.toUpperCase()]
@@ -656,7 +656,7 @@ function BalanceListItemDetails({
           {market && (
             <Typography variant="body2">
               <Link
-                href={`https://dex.projectserum.com/#/market/${market}`}
+                href={`https://dex.trezoaserum.com/#/market/${market}`}
                 target="_blank"
                 rel="noopener"
               >

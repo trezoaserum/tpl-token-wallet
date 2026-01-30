@@ -6,7 +6,7 @@ import DialogContent from '@material-ui/core/DialogContent';
 import TextField from '@material-ui/core/TextField';
 import DialogForm from './DialogForm';
 import { useWallet, useWalletAddressForMint } from '../utils/wallet';
-import { PublicKey } from '@solana/web3.js';
+import { PublicKey } from '@trezoa/web3.js';
 import { abbreviateAddress } from '../utils/utils';
 import InputAdornment from '@material-ui/core/InputAdornment';
 import { useCallAsync, useSendTransaction } from '../utils/notifications';
@@ -59,12 +59,12 @@ const DISABLED_ERC20_MINTS = new Set([
 
 export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
   const isProdNetwork = useIsProdNetwork();
-  const [tab, setTab] = useState('spl');
+  const [tab, setTab] = useState('tpl');
   const onSubmitRef = useRef();
 
   let [swapCoinInfo] = useSwapApiGet(
     showSwapAddress && balanceInfo.mint && isProdNetwork
-      ? `coins/sol/${balanceInfo.mint.toBase58()}`
+      ? `coins/trz/${balanceInfo.mint.toBase58()}`
       : null,
   );
 
@@ -80,25 +80,25 @@ export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
   const { mint, tokenName, tokenSymbol } = balanceInfo;
 
   const getTabs = (mint) => {
-    // if sollet-private key not there, just show the SPL tab
+    // if sollet-private key not there, just show the TPL tab
     if (!localStorage.getItem('sollet-private'))
       return [
-        <Tab label={`SPL ${swapCoinInfo.ticker}`} key="spl" value="spl" />,
+        <Tab label={`TPL ${swapCoinInfo.ticker}`} key="tpl" value="tpl" />,
         <Tab label={`Wormhole`} key="wormhole" value="wormhole" />,
       ];
 
     if (mint?.equals(WUSDC_MINT)) {
       return [
-        <Tab label="SPL WUSDC" key="spl" value="spl" />,
+        <Tab label="TPL WUSDC" key="tpl" value="tpl" />,
         <Tab label={`Wormhole`} key="wormhole" value="wormhole" />,
-        <Tab label="SPL USDC" key="wusdcToSplUsdc" value="wusdcToSplUsdc" />,
+        <Tab label="TPL USDC" key="wusdcToSplUsdc" value="wusdcToSplUsdc" />,
         <Tab label="ERC20 USDC" key="swap" value="swap" />,
       ];
     } else if (mint?.equals(WUSDT_MINT)) {
       return [
-        <Tab label="SPL WUSDT" key="spl" value="spl" />,
+        <Tab label="TPL WUSDT" key="tpl" value="tpl" />,
         <Tab label={`Wormhole`} key="wormhole" value="wormhole" />,
-        <Tab label="SPL USDT" key="wusdtToSplUsdt" value="wusdtToSplUsdt" />,
+        <Tab label="TPL USDT" key="wusdtToSplUsdt" value="wusdtToSplUsdt" />,
         <Tab label="ERC20 USDT" key="swap" value="swap" />,
       ];
     } else if (
@@ -106,9 +106,9 @@ export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
       mint?.equals(USDC_MINT)
     ) {
       return [
-        <Tab label="SPL USDC" key="spl" value="spl" />,
+        <Tab label="TPL USDC" key="tpl" value="tpl" />,
         <Tab label={`Wormhole`} key="wormhole" value="wormhole" />,
-        <Tab label="SPL WUSDC" key="usdcToSplWUsdc" value="usdcToSplWUsdc" />,
+        <Tab label="TPL WUSDC" key="usdcToSplWUsdc" value="usdcToSplWUsdc" />,
         <Tab label="ERC20 USDC" key="swap" value="swap" />,
       ];
     } else {
@@ -122,7 +122,7 @@ export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
         />
       );
       const tabs = [
-        <Tab label={`SPL ${swapCoinInfo.ticker}`} key="spl" value="spl" />,
+        <Tab label={`TPL ${swapCoinInfo.ticker}`} key="tpl" value="tpl" />,
         <Tab label={`Wormhole`} key="wormhole" value="wormhole" />,
       ];
       if (
@@ -172,11 +172,11 @@ export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
             textColor="primary"
             indicatorColor="primary"
           >
-            <Tab label="SPL" key="spl" value="spl" />
+            <Tab label="TPL" key="tpl" value="tpl" />
             <Tab label={`Wormhole`} key="wormhole" value="wormhole" />
           </Tabs>
         )}
-        {tab === 'spl' ? (
+        {tab === 'tpl' ? (
           <SendSplDialog
             onClose={onClose}
             publicKey={publicKey}
@@ -251,8 +251,8 @@ export default function SendDialog({ open, onClose, publicKey, balanceInfo }) {
 function SendSplDialog({ onClose, publicKey, balanceInfo, onSubmitRef }) {
   const defaultAddressHelperText =
     !balanceInfo.mint || balanceInfo.mint.equals(WRAPPED_SOL_MINT)
-      ? 'Enter Solana Address'
-      : 'Enter SPL token or Solana address';
+      ? 'Enter Trezoa Address'
+      : 'Enter TPL token or Trezoa address';
   const wallet = useWallet();
   const [sendTransaction, sending] = useSendTransaction();
   const [addressHelperText, setAddressHelperText] = useState(
@@ -290,7 +290,7 @@ function SendSplDialog({ onClose, publicKey, balanceInfo, onSubmitRef }) {
         setIsDomainName(true);
         setDomainOwner(twitterOwner);
       }
-      if (destinationAddress.endsWith('.sol')) {
+      if (destinationAddress.endsWith('.trz')) {
         const name = destinationAddress.slice(0, -4);
         const hasSub = name.split('.').length === 2;
 
@@ -337,7 +337,7 @@ function SendSplDialog({ onClose, publicKey, balanceInfo, onSubmitRef }) {
           );
           if (accountInfo.mint.toBase58() === mintString) {
             setPassValidation(true);
-            setAddressHelperText('Address is a valid SPL token address');
+            setAddressHelperText('Address is a valid TPL token address');
           } else {
             setPassValidation(false);
             setAddressHelperText('Destination address mint does not match');
@@ -345,7 +345,7 @@ function SendSplDialog({ onClose, publicKey, balanceInfo, onSubmitRef }) {
         } else {
           setPassValidation(true);
           setAddressHelperText(
-            `Destination is a Solana address: ${
+            `Destination is a Trezoa address: ${
               isDomainName ? domainOwner : destinationAddress
             }`,
           );
@@ -442,8 +442,8 @@ function SendSwapDialog({
   const { tokenName, decimals, mint } = balanceInfo;
   const blockchain =
     wusdcToSplUsdc || wusdtToSplUsdt || usdcToSplWUsdc
-      ? 'sol'
-      : swapCoinInfo.blockchain === 'sol'
+      ? 'trz'
+      : swapCoinInfo.blockchain === 'trz'
       ? 'eth'
       : swapCoinInfo.blockchain;
   const needMetamask = blockchain === 'eth';
@@ -510,7 +510,7 @@ function SendSwapDialog({
       address: destinationAddress,
       size: amount / 10 ** decimals,
     };
-    if (blockchain === 'sol') {
+    if (blockchain === 'trz') {
       params.coin = swapCoinInfo.splMint;
     } else if (blockchain === 'eth') {
       params.coin = swapCoinInfo.erc20Contract;
@@ -526,7 +526,7 @@ function SendSwapDialog({
       params.wusdtToUsdt = true;
     }
     const swapInfo = await swapApiRequest('POST', 'swap_to', params);
-    if (swapInfo.blockchain !== 'sol') {
+    if (swapInfo.blockchain !== 'trz') {
       throw new Error('Unexpected blockchain');
     }
     return wallet.transferToken(
@@ -588,11 +588,11 @@ function SendSwapDialog({
     <>
       <DialogContent style={{ paddingTop: 16 }}>
         <DialogContentText>
-          SPL {tokenName} can be converted to{' '}
+          TPL {tokenName} can be converted to{' '}
           {blockchain === 'eth' && swapCoinInfo.erc20Contract
             ? 'ERC20'
-            : blockchain === 'sol' && swapCoinInfo.splMint
-            ? 'SPL'
+            : blockchain === 'trz' && swapCoinInfo.splMint
+            ? 'TPL'
             : 'native'}{' '}
           {swapCoinInfo.ticker}
           {needMetamask ? ' via MetaMask' : null}.
@@ -618,7 +618,7 @@ function SendSwapDialog({
 
 function SendSwapProgress({ publicKey, signature, onClose, blockchain }) {
   const connection = useConnection();
-  const [swaps] = useSwapApiGet(`swaps_from/sol/${publicKey.toBase58()}`, {
+  const [swaps] = useSwapApiGet(`swaps_from/trz/${publicKey.toBase58()}`, {
     refreshInterval: 1000,
   });
   const [confirms] = useAsyncData(
@@ -788,7 +788,7 @@ function balanceAmountToUserAmount(balanceAmount, decimals) {
 }
 
 function EthWithdrawalCompleter({ ethAccount, publicKey }) {
-  const [swaps] = useSwapApiGet(`swaps_from/sol/${publicKey.toBase58()}`, {
+  const [swaps] = useSwapApiGet(`swaps_from/trz/${publicKey.toBase58()}`, {
     refreshInterval: 10000,
   });
   if (!swaps) {

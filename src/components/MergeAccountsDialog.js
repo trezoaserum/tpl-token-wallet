@@ -10,7 +10,7 @@ import Link from '@material-ui/core/Link';
 import TextField from '@material-ui/core/TextField';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import FingerprintIcon from '@material-ui/icons/Fingerprint';
-import { TokenInstructions } from '@project-serum/serum';
+import { TokenInstructions } from '@trezoa-serum/serum';
 import { useWalletPublicKeys } from '../utils/wallet';
 import {
   useConnection,
@@ -179,7 +179,7 @@ export default function MergeAccountsDialog({ open, onClose }) {
             <DialogContentText>
               Migrating sends all tokens to{' '}
               <Link
-                href={'https://spl.solana.com/associated-token-account'}
+                href={'https://tpl.trezoa.com/associated-token-account'}
                 target="_blank"
                 rel="noopener"
               >

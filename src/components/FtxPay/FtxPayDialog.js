@@ -41,7 +41,7 @@ export default function FtxPayDialog({ open, onClose }) {
   const classes = useStyles();
   const popularTokens = usePopularTokens();
   const selectedAccount = accounts.find((a) => a.isSelected);
-  const [coin, setCoin] = useState('SOL');
+  const [coin, setCoin] = useState('TRZ');
   const address = selectedAccount?.address?.toBase58();
   const urlSuffix = useSolanaExplorerUrlSuffix();
   const isExtensionWidth = useIsExtensionWidth();
@@ -50,7 +50,7 @@ export default function FtxPayDialog({ open, onClose }) {
     const urlSearchParams = new URLSearchParams();
     urlSearchParams.append('address', address);
     urlSearchParams.append('coin', coin);
-    urlSearchParams.append('wallet', 'sol');
+    urlSearchParams.append('wallet', 'trz');
     urlSearchParams.append('memoIsRequired', false);
     window.open(
       `https://ftx.com/pay/request?${urlSearchParams}`,
@@ -77,16 +77,16 @@ export default function FtxPayDialog({ open, onClose }) {
         <div className={classes.container}>
           <FormControl variant="outlined" className={classes.selector}>
             <Select value={coin} onChange={(e) => setCoin(e.target.value)}>
-              <MenuItem value={'SOL'}>
+              <MenuItem value={'TRZ'}>
                 <div className={classes.menuItem}>
                   <TokenIcon
                     url={null}
                     mint={null}
-                    tokenName={'SOL'}
+                    tokenName={'TRZ'}
                     size={30}
                     className={classes.tokenIcon}
                   />
-                  <div>{isExtensionWidth ? 'SOL' : 'Solana SOL'}</div>
+                  <div>{isExtensionWidth ? 'TRZ' : 'Trezoa TRZ'}</div>
                 </div>
               </MenuItem>
               {popularTokens

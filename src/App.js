@@ -131,7 +131,7 @@ function WalletSuggestionDialog({ open, onClose, onIgnore }) {
       <DialogTitle>Looking for a Wallet?</DialogTitle>
       <DialogContent>
         <Typography>
-          For the best Solana experience, it is recommended to use{' '}
+          For the best Trezoa experience, it is recommended to use{' '}
           <b>Backpack</b>
         </Typography>
         <List disablePadding style={{ marginTop: '16px' }}>
@@ -147,7 +147,7 @@ function WalletSuggestionDialog({ open, onClose, onIgnore }) {
                 <img
                   alt=""
                   style={{ height: '39px' }}
-                  src="https://github.com/coral-xyz/backpack/raw/master/assets/backpack.png"
+                  src="https://github.com/trezoa-xyz/backpack/raw/master/assets/backpack.png"
                 />
               </div>
               <div>

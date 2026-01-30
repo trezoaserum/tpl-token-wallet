@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useMemo, useState } from 'react';
 import * as bs58 from 'bs58';
-import { Account, PublicKey } from '@solana/web3.js';
+import { Account, PublicKey } from '@trezoa/web3.js';
 import nacl from 'tweetnacl';
 import {
   setInitialAccountInfo,
@@ -456,8 +456,8 @@ export function useBalanceInfo(publicKey) {
       decimals: 9,
       mint: null,
       owner: publicKey,
-      tokenName: 'SOL',
-      tokenSymbol: 'SOL',
+      tokenName: 'TRZ',
+      tokenSymbol: 'TRZ',
       valid: true,
     };
   }

@@ -19,7 +19,7 @@ import LoadingIndicator from './LoadingIndicator';
 import SendIcon from '@material-ui/icons/Send';
 import { useUserDomains } from '../utils/name-service';
 import { makeStyles } from '@material-ui/core/styles';
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { PublicKey, Transaction } from '@trezoa/web3.js';
 import DnsIcon from '@material-ui/icons/Dns';
 import Modal from '@material-ui/core/Modal';
 import ExpandLess from '@material-ui/icons/ExpandLess';
@@ -28,7 +28,7 @@ import GavelIcon from '@material-ui/icons/Gavel';
 import { signAndSendTransaction } from '../utils/tokens';
 import { useSnackbar } from 'notistack';
 import { SOL_TLD_AUTHORITY } from '../utils/name-service';
-import { transferNameOwnership } from '@bonfida/spl-name-service';
+import { transferNameOwnership } from '@bonfida/tpl-name-service';
 import { useConnection } from '../utils/connection';
 import { useWallet } from '../utils/wallet';
 import { refreshCache } from '../utils/fetch-loop';
@@ -254,7 +254,7 @@ const DomainListItem = ({
           <DnsIcon />
         </ListItemIcon>
         <ListItemText
-          primary={`${domainName}.sol`}
+          primary={`${domainName}.trz`}
           secondary={domainKey.toBase58()}
           secondaryTypographyProps={{ className: classes.address }}
         />

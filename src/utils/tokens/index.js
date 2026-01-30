@@ -4,8 +4,8 @@ import {
   Transaction,
   TransactionInstruction,
   SYSVAR_RENT_PUBKEY,
-} from '@solana/web3.js';
-import { TokenInstructions } from '@project-serum/serum';
+} from '@trezoa/web3.js';
+import { TokenInstructions } from '@trezoa-serum/serum';
 import {
   assertOwner,
   closeAccount,
@@ -294,7 +294,7 @@ export async function transferTokens({
     (!destinationAccountInfo || destinationAccountInfo.lamports === 0) &&
     !overrideDestinationCheck
   ) {
-    throw new Error('Cannot send to address with zero SOL balances');
+    throw new Error('Cannot send to address with zero TRZ balances');
   }
 
   const destinationAssociatedTokenAddress = await findAssociatedTokenAddress(

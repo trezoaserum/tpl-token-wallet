@@ -95,7 +95,7 @@ export default function NavigationFrame({ children }) {
         )}
         <Toolbar>
           <Typography variant="h6" className={classes.title} component="h1">
-            {isExtensionWidth ? 'Sollet' : 'Solana SPL Token Wallet'}
+            {isExtensionWidth ? 'Sollet' : 'Trezoa TPL Token Wallet'}
           </Typography>
           <NavigationButtons />
         </Toolbar>
@@ -460,7 +460,7 @@ function Footer() {
         component="a"
         target="_blank"
         rel="noopener"
-        href="https://github.com/serum-foundation/spl-token-wallet"
+        href="https://github.com/serum-foundation/tpl-token-wallet"
         startIcon={<CodeIcon />}
       >
         View Source
